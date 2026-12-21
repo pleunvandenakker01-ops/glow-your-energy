@@ -1,0 +1,15 @@
+{
+  "name": "GlowYourEnergy",
+  "short_name": "Nikola Reiki",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF3E7",
+  "theme_color": "#2B2114",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
