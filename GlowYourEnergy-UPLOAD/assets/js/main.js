@@ -236,6 +236,28 @@
   }
   window.scanReveals = scanReveals;
   scanReveals(document);
+
+  /* ---------- Vangnet voor onthullingen ----------
+     Blijft een element om wat voor reden ook onzichtbaar, dan maken we
+     het alsnog zichtbaar zodra het in beeld staat. De animatie gaat
+     normaal gewoon voor; dit grijpt alleen in als dat niet gebeurt. */
+  if (io) {
+    var vangnetKlaar = null;
+    var vangnet = function () {
+      var hoogte = window.innerHeight || 800;
+      document.querySelectorAll('[data-reveal]:not(.is-in), .line-mask:not(.is-in)')
+        .forEach(function (el) {
+          var d = el.getBoundingClientRect();
+          if (d.top < hoogte * 0.98 && d.bottom > -40) el.classList.add('is-in');
+        });
+    };
+    setTimeout(vangnet, 1600);
+    window.addEventListener('load', function () { setTimeout(vangnet, 400); });
+    window.addEventListener('scroll', function () {
+      clearTimeout(vangnetKlaar);
+      vangnetKlaar = setTimeout(vangnet, 500);
+    }, { passive: true });
+  }
   onScroll();
 
   /* ---------- Tellers ---------- */
