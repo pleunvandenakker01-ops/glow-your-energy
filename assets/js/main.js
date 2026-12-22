@@ -253,10 +253,17 @@
     };
     setTimeout(vangnet, 1600);
     window.addEventListener('load', function () { setTimeout(vangnet, 400); });
-    window.addEventListener('scroll', function () {
+    var opScroll = function () {
       clearTimeout(vangnetKlaar);
-      vangnetKlaar = setTimeout(vangnet, 500);
-    }, { passive: true });
+      vangnetKlaar = setTimeout(function () {
+        vangnet();
+        // Is alles eenmaal zichtbaar, dan luisteren we niet langer mee.
+        if (!document.querySelector('[data-reveal]:not(.is-in), .line-mask:not(.is-in)')) {
+          window.removeEventListener('scroll', opScroll);
+        }
+      }, 700);
+    };
+    window.addEventListener('scroll', opScroll, { passive: true });
   }
   onScroll();
 

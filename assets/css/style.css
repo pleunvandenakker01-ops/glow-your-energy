@@ -77,7 +77,16 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+}
+
+/* Horizontaal afsnijden doen we op het document, niet op de body.
+   Zet je overflow op de body, dan wordt de body zelf het scrollvlak
+   en klopt window.scrollY niet meer: de scroll-effecten lopen dan
+   met horten en stoten mee in plaats van vloeiend. Met clip ontstaat
+   er geen apart scrollvlak en blijft sticky gewoon werken. */
+html { overflow-x: hidden; }
+@supports (overflow-x: clip) {
+  html { overflow-x: clip; }
 }
 
 img, svg, video { display: block; max-width: 100%; height: auto; }

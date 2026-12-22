@@ -15,7 +15,11 @@
      Alleen op desktop met muis. Op aanraakschermen laten we het
      eigen momentum van het toestel met rust, dat voelt beter.
      ========================================================= */
-  var soepel = !rustig && fijnAanwijzer && breed;
+  // De eigen scrollmotor staat uit. Hij nam het muiswiel over en
+  // botste op sommige muizen en touchpads met het scrollen van de
+  // browser zelf, wat als haperen zichtbaar was. Het scrollen van
+  // de browser is vloeiender en kost niets.
+  var soepel = false;
   var doel = window.scrollY;
   var huidig = window.scrollY;
   var loopt = false;
@@ -87,9 +91,17 @@
     var hoogte = window.innerHeight;
     var mobiel = window.innerWidth < 760;
 
+    // Eerst alles opmeten, daarna pas schrijven. Door lezen en
+    // schrijven te scheiden hoeft de browser de opmaak maar een
+    // keer te berekenen in plaats van bij elke laag opnieuw.
+    var dozen = [];
+    for (var m = 0; m < lagen.length; m++) {
+      dozen[m] = lagen[m].el.getBoundingClientRect();
+    }
+
     for (var i = 0; i < lagen.length; i++) {
       var laag = lagen[i];
-      var doos = laag.el.getBoundingClientRect();
+      var doos = dozen[i];
       if (doos.bottom < -200 || doos.top > hoogte + 200) continue;
 
       if (laag.soort === 'parallax') {
