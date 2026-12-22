@@ -1,0 +1,151 @@
+{
+  "domein": "https://www.glowyourenergy.nl",
+  "naam": "GlowYourEnergy",
+  "tel": "06 45 48 02 29",
+  "tel_link": "+31645480229",
+  "mail": "glowyourenergy7@gmail.com",
+  "whatsapp_tekst": "Hoi Nikola, ik heb een vraag over een behandeling.",
+  "instagram": "",
+  "search_console_tag": "",
+  "formulier_url": "",
+  "vercel_analytics": false,
+  "structured_data": [
+    {
+      "@type": "HealthAndBeautyBusiness",
+      "@id": "https://www.glowyourenergy.nl/#praktijk",
+      "name": "GlowYourEnergy",
+      "description": "GlowYourEnergy: Reiki sessies en holistische begeleiding door Nikola. Rustige praktijk in Helmond.",
+      "url": "https://www.glowyourenergy.nl/",
+      "image": "https://www.glowyourenergy.nl/img/og-nikola.jpg",
+      "telephone": "+31645480229",
+      "email": "glowyourenergy7@gmail.com",
+      "priceRange": "€45 - €77",
+      "currenciesAccepted": "EUR",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hellingshoeve 4",
+        "postalCode": "5708 TV",
+        "addressLocality": "Helmond",
+        "addressRegion": "Noord-Brabant",
+        "addressCountry": "NL"
+      },
+      "areaServed": [
+        "Helmond",
+        "Eindhoven",
+        "Deurne",
+        "Geldrop",
+        "Mierlo",
+        "Nuenen",
+        "Asten",
+        "Someren"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday"
+          ],
+          "opens": "10:00",
+          "closes": "15:00"
+        }
+      ],
+      "founder": {
+        "@id": "https://www.glowyourenergy.nl/#nikola"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.glowyourenergy.nl/#nikola",
+      "name": "Nikola",
+      "jobTitle": "Reiki-behandelaar en holistisch begeleider",
+      "url": "https://www.glowyourenergy.nl/over-nikola/",
+      "worksFor": {
+        "@id": "https://www.glowyourenergy.nl/#praktijk"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.glowyourenergy.nl/#website",
+      "url": "https://www.glowyourenergy.nl/",
+      "name": "GlowYourEnergy",
+      "inLanguage": "nl-NL",
+      "publisher": {
+        "@id": "https://www.glowyourenergy.nl/#praktijk"
+      }
+    }
+  ],
+  "aanbod": {
+    "@type": "OfferCatalog",
+    "name": "Behandelingen",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "price": "45",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Eerste consult met chakrascan",
+          "description": "Kennismaking, chakrascan en samen bepalen welke behandeling bij je past.",
+          "provider": {
+            "@id": "https://www.glowyourenergy.nl/#praktijk"
+          },
+          "areaServed": "Helmond"
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "70",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Reiki behandeling",
+          "description": "Handoplegging op vaste posities, terwijl je aangekleed onder een deken ligt.",
+          "provider": {
+            "@id": "https://www.glowyourenergy.nl/#praktijk"
+          },
+          "areaServed": "Helmond"
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "77",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Klankschaalmassage",
+          "description": "Klankschalen op en rond je lichaam; je voelt de trillingen door je heen gaan.",
+          "provider": {
+            "@id": "https://www.glowyourenergy.nl/#praktijk"
+          },
+          "areaServed": "Helmond"
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "60",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Innerlijk kind werk",
+          "description": "Begeleiding om weer contact te maken met het jongere deel van jezelf.",
+          "provider": {
+            "@id": "https://www.glowyourenergy.nl/#praktijk"
+          },
+          "areaServed": "Helmond"
+        }
+      }
+    ]
+  }
+}

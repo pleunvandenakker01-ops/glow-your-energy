@@ -1,0 +1,1177 @@
+<!doctype html>
+<!-- GlowYourEnergy: de enige bron van de site.
+     1. Sjabloon (kop, menu, voettekst)   2. Herbruikbaar blok   3. Alle pagina's
+     Aanpassen: hier wijzigen, daarna python3 build.py draaien. De map site/ nooit met de hand aanpassen.
+     Telefoon, mail, prijzen voor Google en koppelingen staan in bron/gegevens.json. -->
+<!--SJABLOON-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{head}}
+</head>
+<body>
+<a class="skip-link" href="#main">Direct naar de inhoud</a>
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <ul class="topbar__links">
+      <li><a href="tel:{{tel_link}}">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5h2.9l1.4 3.6-2 1.4a11.5 11.5 0 0 0 5.6 5.6l1.4-2 3.6 1.4v2.9a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        {{tel}}</a></li>
+      <li><a href="mailto:{{mail}}?subject=Vraag%20via%20de%20website">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 5.5L20 7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        {{mail}}</a></li>
+    </ul>
+    <ul class="topbar__links topbar__links--rechts">
+      <li><span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.2 7-10.4A7 7 0 0 0 5 10.6C5 15.8 12 21 12 21z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.3" stroke="currentColor" stroke-width="1.5"/></svg>
+        Hellingshoeve 4, Helmond</span></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-logo" href="/" aria-label="GlowYourEnergy, naar de homepage">
+      <img src="/img/logo-liggend.webp" alt="GlowYourEnergy">
+    </a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="/">Home</a>
+      <a href="/over-nikola/">About Me</a>
+      <a href="/reiki/">Reiki</a>
+      <a href="/klankschalen/">Klankschalen</a>
+      <a href="/diensten/">Behandelingen</a>
+      <a href="/vragen/">Vragen</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="btn header-cta" href="/contact/">Eerste consult</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="label">Menu</span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobiel menu" inert>
+  <a href="/">Home</a>
+  <a href="/over-nikola/">About Me</a>
+  <a href="/reiki/">Reiki</a>
+  <a href="/klankschalen/">Klankschalen</a>
+  <a href="/diensten/">Behandelingen</a>
+  <a href="/vragen/">Vragen</a>
+  <a href="/contact/">Contact</a>
+  <a class="btn" href="/contact/">Boek een eerste consult</a>
+  <p class="m-contact">Liever even bellen of appen?<br><a href="tel:{{tel_link}}">{{tel}}</a></p>
+</nav>
+
+
+{{inhoud}}
+<footer class="site-footer">
+  <div class="site-footer__bg" aria-hidden="true">
+    <img src="/img/altaar-schemer.webp" alt="">
+  </div>
+  <div class="wrap">
+    <div class="footer-top">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="18" r="6.2" fill="currentColor"/><path d="M16 4.5v3M7 9l2.1 2.1M25 9l-2.1 2.1M2.5 18h3M26.5 18h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <p class="footer-claim">Je mag weer stralen<small>GlowYourEnergy</small></p>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <span style="color:var(--honey);display:inline-flex"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="18" r="6.2" fill="currentColor"/><path d="M16 4.5v3M7 9l2.1 2.1M25 9l-2.1 2.1M2.5 18h3M26.5 18h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.5 27h27" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".45"/></svg></span>
+          <span>GlowYourEnergy</span>
+        </a>
+        <p class="footer-note">GlowYourEnergy is de praktijk in Helmond van Nikola, holistisch therapeut. Klankschaalmassages, Reiki en innerlijk kind werk. Je hoeft niet te presteren. Je mag er even gewoon zijn.</p>
+        <div class="spectrum mt-2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div>
+        <p class="footer-kop">Pagina's</p>
+        <ul>
+          <li><a href="/over-nikola/">About Me</a></li>
+          <li><a href="/reiki/">Reiki</a></li>
+          <li><a href="/klankschalen/">Klankschalen</a></li>
+          <li><a href="/diensten/">Behandelingen en tarieven</a></li>
+          <li><a href="/vragen/">Vragen</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-kop">Contact</p>
+        <ul>
+          <li><a href="mailto:{{mail}}?subject=Vraag%20via%20de%20website">{{mail}}</a></li>
+          <li><a href="tel:{{tel_link}}">{{tel}}</a></li>
+          <li><a href="{{whatsapp}}" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-kop">Praktijk</p>
+        <address class="footer-adres">
+          GlowYourEnergy<br>
+          Hellingshoeve 4<br>
+          5708 TV Helmond
+        </address>
+        <p class="footer-kop mt-2">Openingstijden</p>
+        <ul class="footer-tijden">
+          <li><span>Ma t/m vr</span><span>09:00 tot 20:00</span></li>
+          <li><span>Zaterdag</span><span>10:00 tot 15:00</span></li>
+          <li><span>Zondag</span><span>Gesloten</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{jaar}} GlowYourEnergy · Nikola · KvK 89362624</p>
+      <ul>
+        <li><a href="/privacy/">Privacyverklaring</a></li>
+        <li><a href="/algemene-voorwaarden/">Algemene voorwaarden</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="book-bar">
+  <a class="btn" href="/contact/">Boek je eerste consult</a>
+</div>
+
+<div class="fabs">
+  <button class="fab fab--top" type="button" aria-label="Terug naar boven">
+    <svg class="fab__pijl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V6M6 11.5 12 5.5l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <a class="fab fab--whatsapp" href="{{whatsapp}}" target="_blank" rel="noopener" aria-label="Stuur Nikola een bericht via WhatsApp">
+    <span class="fab__label">Even appen met Nikola</span>
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 4C9.9 4 4.92 8.98 4.92 15.12c0 2.13.6 4.12 1.63 5.82L4.5 28l7.25-1.9a11.06 11.06 0 0 0 4.29.86h.01c6.13 0 11.12-4.98 11.12-11.12S22.18 4 16.04 4zm0 20.32h-.01c-1.34 0-2.66-.36-3.81-1.04l-.27-.16-4.3 1.13 1.15-4.19-.18-.29a9.16 9.16 0 0 1-1.4-4.89c0-5.1 4.15-9.24 9.25-9.24 2.47 0 4.79.96 6.54 2.71a9.18 9.18 0 0 1 2.7 6.54c0 5.1-4.15 9.43-9.67 9.43zm5.07-6.88c-.28-.14-1.64-.81-1.9-.9-.25-.09-.44-.14-.62.14-.19.28-.71.9-.88 1.09-.16.19-.32.21-.6.07-.28-.14-1.17-.43-2.24-1.38a8.4 8.4 0 0 1-1.55-1.93c-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.62-1.5-.86-2.06-.22-.54-.45-.47-.62-.48h-.53c-.19 0-.49.07-.74.35-.25.28-.97.95-.97 2.31s1 2.68 1.14 2.87c.14.19 1.96 3 4.75 4.21.66.29 1.18.46 1.58.59.67.21 1.27.18 1.75.11.53-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z"/></svg>
+  </a>
+</div>
+<script>{{script}}</script>
+</body>
+</html>
+<!--BLOK oproep-->
+<section class="cta-band">
+    <div class="wrap">
+      <div class="sunrule" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="6.2" fill="currentColor"/><path d="M16 4.5v3M7 9l2.1 2.1M25 9l-2.1 2.1M2.5 18h3M26.5 18h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h2>Begin bij het eerste consult</h2>
+        <p class="lead">In 60 minuten leren wij elkaar kennen, doe ik een chakrascan en stel ik je een aantal vragen waarmee we samen tot jouw kern komen. Op advies vertel ik je welke behandeling bij jou past, en heb je zelf de regie of je dit wilt of niet.</p>
+        <div class="btn-row">
+          <a class="btn" href="/contact/">Boek je eerste consult</a>
+          <a class="btn btn--ghost" href="{{whatsapp}}" rel="noopener">Stuur een WhatsApp bericht</a>
+        </div>
+        <p class="fineprint">Meestal binnen één werkdag antwoord.</p>
+      </div>
+    </div>
+  </section>
+
+<!--PAGINA /
+titel: Reiki en klankschaalmassage in Helmond | GlowYourEnergy
+omschrijving: Reiki, klankschaalmassage en innerlijk kind werk bij Nikola in Helmond. Eerste consult met chakrascan voor € 45. Boek je eerste consult.
+kruimel: 
+-->
+<main id="main">
+
+  <section class="hero hero--photo">
+    <div class="hero__media">
+      <img src="/img/zon-achtergrond.webp" alt="Geschilderde zon met stralen en concentrische stippen" data-direct>
+    </div>
+
+    <div class="wrap hero__inner">
+      <div class="hero__grid">
+        <div>
+          <span class="hero__kicker">GlowYourEnergy · Reiki en holistische begeleiding in Helmond</span>
+          <h1>Jouw gids voor groei, genezing en straling</h1>
+          <p class="lead">Zet je eerste stap naar innerlijke rust, bewustwording en genezing van binnen en vanbuiten. Kijk weer liefdevol naar jezelf en ontdek wie jij nou echt bent in je puurste staat van zijn.</p>
+          <div class="btn-row">
+            <a class="btn" href="/contact/">Boek je eerste consult</a>
+            <a class="btn btn--ghost" href="/reiki/">Ontdek eerst meer</a>
+          </div>
+          <div class="hero__meta">
+            <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sessies vanaf € 45</span>
+            <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Veilige en vertrouwde omgeving</span>
+            <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Je moet niks. Alles op eigen tempo</span>
+          </div>
+        </div>
+
+        <div class="hero__portrait">
+          <div class="photo photo--arch">
+            <img src="/img/nikola-portret.webp" alt="Nikola lacht op het strand tijdens het gouden uur" data-direct>
+          </div>
+          <div class="hero__badge">
+            <strong>Dag, ik ben Nikola</strong>
+            <span>Ik werk vanuit liefde, intuïtie en spiritualiteit, met beide voeten op de grond.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trustbar">
+    <div class="wrap">
+      <ul>
+        <li><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="18" r="6.2" fill="currentColor"/><path d="M16 4.5v3M7 9l2.1 2.1M25 9l-2.1 2.1M2.5 18h3M26.5 18h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.5 27h27" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".45"/></svg> Reiki, klankschalen en innerlijk kind werk</li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.2 7-10.4A7 7 0 0 0 5 10.6C5 15.8 12 21 12 21z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg> Rustige praktijk in Helmond</li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Sessies van 45 of 60 minuten</li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Eerste consult € 45</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap grid split split--wide-text">
+      <div>
+        <span class="eyebrow">Waarvoor mensen komen</span>
+        <h2>Van buiten is alles op orde, maar van binnen vraagt er iets om extra aandacht</h2>
+        <p class="lead mt-2">Je hoeft geen crisis te hebben om hier te liggen. De meeste mensen die binnenlopen kunnen alles nog gewoon. Ze zijn alleen moe van het altijd aan staan. Dit hoor ik het vaakst:</p>
+
+        <ul class="reasons mt-3">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div><strong>Je hoofd gaat 's avonds niet uit</strong><p>Gedachtes en emoties die geen uitlaatklep hebben.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 15c3-6 13-6 16 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            <div><strong>Je voelt je leeg, afgevlakt of ervaart veel onrust</strong><p>Rouw, ziekte, een breuk, te lang doorgegaan. De stroom is voorbij, jij nog niet.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 19V8m6 11V5m6 14v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div><strong>Je lijf geeft signalen die je nog niet begrijpt</strong><p>Spanning, gevoeligheid of pijn. Altijd op dezelfde plek.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 20c0-4 8-4 8-8a4 4 0 0 0-8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+            <div><strong>Je neemt prikkels en emoties van anderen over</strong><p>Alles van buitenaf neem je in je op en ga je dragen alsof het je eigen is.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5c2.5 3 4 5.4 4 7.8a4 4 0 0 1-8 0c0-2.4 1.5-4.8 4-7.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 20.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div><strong>Je loopt vast en weet niet waarin</strong><p>Er klopt iets niet, maar je weet niet waar je moet beginnen of waar het zit.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Je wilt even tijd voor jezelf</strong><p>Dit is genoeg reden. Dit verdien jij ook.</p></div></li>
+        </ul>
+
+        <p class="mt-3"><a class="tlink" href="/diensten/">Bekijk de behandelingen en tarieven</a></p>
+      </div>
+
+      <div class="photo photo--arch order-first-mobile">
+        <img src="/img/nikola-stenen.webp" alt="Nikola zit in het zand met edelstenen in haar handen">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="measure">
+        <span class="eyebrow">Behandelingen</span>
+        <h2>Vier manieren om bij jezelf terug te komen</h2>
+        <p class="lead mt-2">Weet je niet welke bij je past? Begin met het eerste consult. We kijken samen naar jouw behoeftes en gaan op zoek naar de kern. Met een extra chakrascan krijg je inzicht in wat er al vanbinnen speelt.</p>
+      </div>
+
+      <div class="tiers tiers--four mt-4">
+        <div class="tier tier--feature">
+          <span class="tier__tag">Begin hier</span>
+          <div class="tier__thumb"><img src="/img/chakra-scan-breed.webp" alt="Silhouet van een mediterende vrouw met de zeven chakra's oplichtend in haar lichaam"></div>
+          <h3>Eerste consult met chakrascan</h3>
+          <div class="tier__price">€ 45</div>
+          <div class="tier__meta">60 minuten · in de praktijk</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rustig gesprek over waar je mee komt</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chakrascan langs alle zeven gebieden</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Samen kiezen welke behandeling past</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--wide" href="/contact/">Eerste consult boeken</a></div>
+        </div>
+
+        <div class="tier">
+          <div class="tier__thumb"><img src="/img/behandeling-reiki.webp" alt="Vrouw ligt ontspannen op de behandeltafel terwijl handen boven haar hoofd zweven"></div>
+          <h3>Reiki behandeling</h3>
+          <div class="tier__price">€ 70</div>
+          <div class="tier__meta">60 minuten · in de praktijk</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Handoplegging op vaste posities</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Je blijft aangekleed onder een deken</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Praten hoeft niet, slapen mag</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--ghost btn--wide" href="/diensten/">Meer hierover</a></div>
+        </div>
+
+        <div class="tier">
+          <div class="tier__thumb"><img src="/img/behandeling-klankschaal.webp" alt="Klankschalen op de rug van een vrouw die op de behandeltafel ligt"></div>
+          <h3>Klankschaalmassage</h3>
+          <div class="tier__price">€ 77</div>
+          <div class="tier__meta">60 minuten · in de praktijk</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Klankschalen op en rond je lichaam</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Je voelt de trillingen door je heen gaan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fijn als stilliggen zonder geluid je juist onrustig maakt</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--ghost btn--wide" href="/diensten/">Meer hierover</a></div>
+        </div>
+
+        <div class="tier">
+          <div class="tier__thumb"><img src="/img/behandeling-innerlijk-kind.webp" alt="Klein meisje met een hartvormige ballon kijkt over een wolkenzee naar een vuurtoren"></div>
+          <h3>Innerlijk kind werk</h3>
+          <div class="tier__price">€ 60</div>
+          <div class="tier__meta">45 minuten · in de praktijk</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Contact maken met het jongere deel van jezelf</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trauma's herkennen en verwerken</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>In jouw tempo, nooit verder dan je wil</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--ghost btn--wide" href="/diensten/">Meer hierover</a></div>
+        </div>
+      </div>
+
+      <div class="note mt-4">
+        <h3>Uitloop</h3>
+        <p>Loopt een sessie langer uit omdat er meer tijd nodig is? Dan reken ik € 10 per kwartier. Dat gebeurt alleen als jij daar zelf voor kiest. Ik verleng nooit ongevraagd.</p>
+      </div>
+
+      <p class="disclaimer mt-4">Reiki, klankschaalmassage en innerlijk kind werk zijn aanvullende vormen van begeleiding en vervangen geen medische of psychologische zorg. Ik stel geen diagnoses en adviseer nooit om voorgeschreven medicatie of een behandeling te stoppen. Blijf bij klachten altijd contact houden met je huisarts of behandelaar.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="measure">
+        <span class="eyebrow">In het kort</span>
+        <h2>Wat je kunt verwachten</h2>
+      </div>
+      <div class="stats mt-3">
+        <div class="stat"><div class="stat__num">4</div><p class="stat__label">behandelvormen om uit te kiezen</p></div>
+        <div class="stat"><div class="stat__num">5</div><p class="stat__label">holistische niveaus die we samen doorlopen</p></div>
+        <div class="stat"><div class="stat__num">7</div><p class="stat__label">gebieden die ik langsloop tijdens de chakrascan</p></div>
+        <div class="stat"><div class="stat__num">0</div><p class="stat__label">kledingstukken die uit moeten. Je houdt alles aan</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap grid split split--wide-img">
+      <div>
+        <span class="eyebrow">In gewone taal</span>
+        <h2>Spiritualiteit, zelfliefde en bewustwording gaan hand in hand. Ik begeleid je met alle liefde</h2>
+        <div class="stack mt-3">
+          <p>Spiritualiteit is een groot begrip. Sommigen vinden het zweverig, sommigen hebben het ervaren als een eyeopener. Je hoeft niet overal in te geloven, zolang je openstaat, zonder oordeel, in alternatieve genezing.</p>
+          <p>Reiki, klankschaalmassages en innerlijk kind werk helpen je om weer innerlijke rust te ervaren en bewust te worden van je emoties en lichaam. Het helpt je om weer te ontdekken wie je nou echt bent, in de puurste vorm van zijn.</p>
+          <p>Alles op je eigen tempo, met je eigen ontwikkeling en de reis die je maakt. Ik help en begeleid jou om weer te stralen, zodat jij het zonnetje in jezelf weer laat schijnen.</p>
+        </div>
+        <div class="note mt-3">
+          <h3>Je hoeft er niet in te geloven</h3>
+          <p>Ik vraag je niets aan te nemen. Kom met je scepsis, leg hem naast je op de behandeltafel en kijk wat je ervaart. Dat is een prima uitgangspunt. Veel mensen begonnen precies daar.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--ghost" href="/reiki/">Lees de volledige uitleg</a></div>
+      </div>
+
+      <div class="photo photo--tall">
+        <img src="/img/nikola-chakra.webp" alt="Nikola staat op het strand met haar handen boven haar hoofd samengevouwen">
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="/img/wierook.webp" alt="Kleurrijke doosjes wierook in het zonlicht">
+    <div class="wrap">
+      <div>
+        <div class="spectrum" style="margin:0 auto 1.5rem" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>Verandering begint bij bewustwording</h2>
+        <p class="lead" style="max-width:54ch;margin:1rem auto 0">Zeven chakra's, vijf holistische niveaus, liefde en puurheid. Inzicht dat je leven verheldert.</p>
+        <div class="btn-row" style="justify-content:center"><a class="btn btn--ghost" href="/reiki/">Bekijk wat elk gebied betekent</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split">
+      <div class="photo photo--arch">
+        <img src="/img/nikola-lachend.webp" alt="Nikola lacht op het strand">
+      </div>
+      <div>
+        <span class="eyebrow">Wie je tegenover je krijgt</span>
+        <h2>Ik ben Nikola</h2>
+        <div class="stack mt-2">
+          <p class="lead">De afgelopen zeven jaar heb ik een prachtige, moeilijke en intense reis gemaakt. Ik heb geleerd te luisteren naar mijn lichaam, mijn trauma's en wat mijn innerlijke geest nodig heeft.</p>
+          <p>Ik ben geen begeleider die vanaf een afstandje naar je kijkt en aantekeningen maakt. Ik zit erbij, ik luister, en ik neem je serieus, ook als je zelf nog niet precies weet wat er speelt. Wat je hier vertelt, blijft hier.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--ghost" href="/over-nikola/">Lees mijn verhaal</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ervaring tight">
+    <div class="wrap">
+      <figure class="ervaring__binnen">
+        <div class="sterren" aria-label="5 van de 5 sterren">★★★★★</div>
+        <span class="ervaring__teken" aria-hidden="true">“</span>
+        <blockquote>Ik heb mijn eerste Reiki behandeling gehad bij Nikola. Wat mij opvalt is haar warmte en professionaliteit. Het was even wennen om me open te stellen, maar ik voelde me op mijn gemak. Bijzonder om een energetische massage mee te maken en welke positieve invloeden dat kan hebben. Ze legt vervolgens goed uit over de verschillende persoonlijke chakra’s van het lichaam. Het heeft mij veel emotionele inzichten en ontspanning gegeven. Ik kom zeker terug!</blockquote>
+        <figcaption><strong>Lisa van Bussel</strong>na haar eerste Reiki behandeling</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {{blok:oproep}}
+
+</main>
+
+<!--PAGINA /over-nikola/
+titel: Over Nikola, holistisch therapeut in Helmond | GlowYourEnergy
+omschrijving: Ik ben Nikola, holistisch therapeut in Helmond. Over mijn reis, mijn opleiding en hoe ik met Reiki en klankschalen werk. Lees hier mijn verhaal.
+kruimel: Over Nikola
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Over Nikola</nav>
+      <h1>Ik ben Nikola</h1>
+      <p class="lead">Voordat je bij mij langskomt vertel ik je graag eerst iets over mezelf. Zo leer je mij ook een stukje beter kennen.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="photo photo--arch photo--vrij">
+        <img src="/img/nikola-about.webp" alt="Nikola lacht op het strand tijdens het gouden uur">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split split--wide-text">
+      <div class="stack">
+        <p class="lead">Wat heb ik toch in de afgelopen 7 jaar een prachtige, moeilijke en zeer intense reis gemaakt.</p>
+        <p>Vanaf mijn 19e was ik niet gelukkig met het leven dat ik leidde, niet gelukkig met mezelf en had ik altijd het idee dat er meer was dan dit. Een groter doel dan ons werd verteld.</p>
+        <p>Vanaf de verhuizing van mijn familie en ouders naar het buitenland in 2020 werd ik geconfronteerd met onzekerheid, angst en eenzaamheid. Vanaf dat punt ben ik ontwaakt.</p>
+        <p>Ik heb geleerd te luisteren naar mijn lichaam, mijn trauma's, de kleine ik en wat mijn innerlijke geest nodig heeft. Dit is mijn leven. Liefde, intuïtie en spiritualiteit. Dit maakt mij compleet. Dit is wie ik ben.</p>
+        <p>En nu ben ik hier, weer stappen verder in deze prachtige reis, om al mijn kennis, liefde en vertrouwen aan jou te geven. Zodat ook jij een doel krijgt in dit leven, geheeld wordt van je trauma's of weer hand in hand kunt staan met je innerlijke kind.</p>
+      </div>
+
+      <div class="photo photo--arch order-first-mobile">
+        <img src="/img/nikola-stenen.webp" alt="Nikola knielt in het zand met edelstenen in haar handen">
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <img src="/img/handen-licht.webp" alt="Twee open handen met warm zonlicht dat ertussen doorbreekt">
+    <div class="wrap">
+      <div>
+        <div class="spectrum" style="margin:0 auto 1.75rem" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 style="font-size:clamp(2.2rem,5.5vw,3.6rem)">Je mag weer stralen!</h2>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split split--wide-img">
+      <div>
+        <span class="eyebrow">De reis in het kort</span>
+        <h2>Hoe ik hier terechtkwam</h2>
+        <ol class="timeline mt-3">
+          <li style="--dot:var(--c-wortel)"><span class="when">Vanaf mijn 19e</span><h3>Het gevoel dat er meer was</h3><p>Niet gelukkig met het leven dat ik leidde, en niet met mezelf. Het idee dat er een groter doel bestond dan ons verteld werd, liet me niet los.</p></li>
+          <li style="--dot:var(--c-sacraal)"><span class="when">2020</span><h3>Bewustwording</h3><p>Mijn lichaam en geest gingen aan het werk met het naar binnen keren en ontdekken wie ik nu echt ben en wil zijn in mijn puurste zijn.</p></li>
+          <li style="--dot:var(--c-hart)"><span class="when">Daarna</span><h3>Ontwaken</h3><p>Ik leerde luisteren: naar mijn lichaam, naar mijn trauma's, naar de kleine ik en naar wat mijn innerlijke geest nodig had.</p></li>
+          <li style="--dot:var(--c-keel)"><span class="when">Nu</span><h3>Levensdoel</h3><p>Luisteren naar mijn intuïtie, doorgeven van liefde en energiewerk maakte mij compleet. Ik deel mijn kennis en vertrouwen om jou weer te helpen een betere versie van jezelf te worden.</p></li>
+        </ol>
+      </div>
+
+      <div class="photo photo--tall">
+        <img src="/img/more-passion.webp" alt="Donkerrood beeld met de tekst More passion more energy">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="measure">
+        <span class="eyebrow">Waar ik voor sta</span>
+        <h2>Drie dingen die je van mij mag verwachten</h2>
+      </div>
+      <div class="values mt-3">
+        <div class="value" style="--accent:var(--c-hart)">
+          <h3>Ik neem je serieus</h3>
+          <p>Ook als je zelf nog niet weet wat er precies speelt. Je hoeft je klacht niet te bewijzen en je gevoel niet uit te leggen voordat het mag bestaan.</p>
+        </div>
+        <div class="value" style="--accent:var(--c-sacraal)">
+          <h3>Ik beloof je niets wat ik niet waar kan maken</h3>
+          <p>Geen genezing, geen wonderen, geen diagnoses. Wel volle aandacht, rust en een eerlijk gesprek over wat wél kan.</p>
+        </div>
+        <div class="value" style="--accent:var(--c-derde)">
+          <h3>Wat hier gezegd wordt, blijft hier</h3>
+          <p>Alles wat je vertelt is vertrouwelijk. Je bepaalt zelf wat je deelt en wat je voor jezelf houdt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap--narrow">
+      <div>
+        <span class="eyebrow">Opleiding &amp; achtergrond</span>
+        <h2>Waar mijn kennis vandaan komt</h2>
+        <p class="lead mt-2">Mijn kennis heb ik vanuit eigen ervaring en mijn opleiding als holistisch therapeut.</p>
+      </div>
+
+      <div class="rows mt-3">
+        <div><span class="k">Holistische opleiding</span><span class="v">Zoma opleiding, Westervoort</span></div>
+        <div><span class="k">Reiki graad</span><span class="v">Reiki 1, 2 en Master</span></div>
+        <div><span class="k">Bij en nascholing</span><span class="v">Kundalini sessies, workshops innerlijk kind en healing traject, cacaoceremonies, literatuur chakra's</span></div>
+        <div><span class="k">Beroepsregistratie</span><span class="v">Holistisch Therapeut</span></div>
+        <div><span class="k">KvK nummer</span><span class="v">89362624</span></div>
+      </div>
+
+      <p class="disclaimer mt-3">Reiki is een aanvullende vorm van begeleiding en vervangt geen medische of psychologische zorg. Ik stel geen diagnoses en behandel geen ziektes. Heb je klachten, blijf dan in contact met je huisarts of behandelaar.</p>
+    </div>
+  </section>
+
+  {{blok:oproep}}
+
+</main>
+
+<!--PAGINA /reiki/
+titel: Reiki behandeling in Helmond: wat is het? | GlowYourEnergy
+omschrijving: Wat is Reiki en wat voel je ervan? Uitleg in gewone taal, met de zeven chakra's. Reiki behandeling in Helmond voor € 70. Ontdek of het bij je past.
+kruimel: Wat is Reiki
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Wat is Reiki</nav>
+      <h1>Wat is Reiki</h1>
+      <p class="lead">Stap in een beleving van gevoel, emoties en verbinding. Laat je energiebaan doorstromen en opschonen van blokkades.</p>
+      <p class="vanaf">Reiki behandeling € 70 <span>· 60 minuten · eerste consult € 45</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split split--wide-text">
+      <div class="stack">
+        <h2>Wat is Reiki eigenlijk?</h2>
+        <p class="lead">Reiki is een Japanse methode waarbij de behandelaar de handen op of vlak boven het lichaam legt. Jij ligt aangekleed op een behandeltafel. Er wordt niet gemasseerd, niet gemanipuleerd en niets gekraakt.</p>
+        <p>Het woord Reiki komt uit het Japans en wordt meestal vertaald als levensenergie. De methode werd begin twintigste eeuw ontwikkeld door Mikao Usui. In het Westen wordt het gebruikt als vorm van ontspanning en aanvullende begeleiding.</p>
+        <p>Wat er precies gebeurt, wordt binnen Reiki uitgelegd als het weer laten stromen van energie. Wat er in ieder geval gebeurt: je ligt een uur stil, in een warme ruimte, met volledige aandacht voor jou en zonder dat er iets van je gevraagd wordt. Voor veel mensen is dat op zichzelf al zeldzaam.</p>
+      </div>
+      <div class="photo photo--soft">
+        <img src="/img/behandeling-reiki.webp" alt="Vrouw ligt ontspannen op de behandeltafel terwijl handen boven haar hoofd zweven">
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap wrap--narrow">
+      <div>
+        <span class="eyebrow">Zeven gebieden</span>
+        <h2>De 7 chakra's</h2>
+        <p class="lead mt-2">Chakra's hebben we allemaal. Sommige staan meer in verbinding dan andere. Sommige staan wijd open of juist gesloten. Waar ik je bij help, is om de juiste balans en doorstroom weer te vinden.</p>
+      </div>
+
+      <ul class="chakras mt-3">
+        <li style="--dot:var(--c-kruin)"><span class="dot" aria-hidden="true"></span><div><strong>Kruin · bovenop je hoofd</strong><p>Overzicht, vertrouwen, het gevoel deel te zijn van iets groters.</p></div></li>
+        <li style="--dot:var(--c-derde)"><span class="dot" aria-hidden="true"></span><div><strong>Derde oog · tussen je wenkbrauwen</strong><p>Inzicht, intuïtie, helderheid in je hoofd.</p></div></li>
+        <li style="--dot:var(--c-keel)"><span class="dot" aria-hidden="true"></span><div><strong>Keel · je keel en kaken</strong><p>Zeggen wat je bedoelt. Vaak de plek waar spanning het langst blijft zitten.</p></div></li>
+        <li style="--dot:var(--c-hart)"><span class="dot" aria-hidden="true"></span><div><strong>Hart · midden op je borst</strong><p>Liefde, verbinding, jezelf iets gunnen.</p></div></li>
+        <li style="--dot:var(--c-zon)"><span class="dot" aria-hidden="true"></span><div><strong>Zonnevlecht · maagstreek</strong><p>Eigenwaarde, wilskracht, grenzen kunnen aangeven.</p></div></li>
+        <li style="--dot:var(--c-sacraal)"><span class="dot" aria-hidden="true"></span><div><strong>Sacraal · onderbuik</strong><p>Gevoel, creativiteit, plezier, verlangen.</p></div></li>
+        <li style="--dot:var(--c-wortel)"><span class="dot" aria-hidden="true"></span><div><strong>Wortel · onderaan je ruggengraat</strong><p>Veiligheid, houvast, het gevoel ergens te mogen zijn.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <img src="/img/altaar-schemer.webp" alt="Boeddhabeeld en brandende kaars voor het raam tijdens de schemering">
+    <div class="wrap">
+      <blockquote class="pull">
+        Je hoeft het niet te begrijpen om het te voelen.
+      </blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap--narrow">
+      <div>
+        <span class="eyebrow">Eerlijk</span>
+        <h2>Wat Reiki wél en niet is</h2>
+      </div>
+      <div class="grid grid-2 mt-3">
+        <div class="note" style="border-left-color:var(--c-hart)">
+          <h3>Wat het wel is</h3>
+          <p>Een uur diepe rust met aandachtige, zachte aanrakingen. Ruimte om te voelen en terug te keren naar binnen. Een bewuste en onbewuste manier van herstel waar ik je met liefde in begeleid.</p>
+        </div>
+        <div class="note" style="border-left-color:var(--c-wortel)">
+          <h3>Wat het niet is</h3>
+          <p>Geen medische behandeling, geen diagnose, geen vervanging van je huisarts, psycholoog of medicatie. Geen belofte dat klachten verdwijnen. En geen geloof dat je moet aannemen.</p>
+        </div>
+      </div>
+
+      <div class="sunrule" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="6.2" fill="currentColor"/><path d="M16 4.5v3M7 9l2.1 2.1M25 9l-2.1 2.1M2.5 18h3M26.5 18h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+
+      <div>
+        <h2>Wat kun je gaan ervaren?</h2>
+        <p class="lead mt-2">Er is geen goede of foute ervaring. Dit komt het vaakst voorbij:</p>
+        <ul class="reasons mt-3">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Warm of koud gevoel</strong><p>Soms alleen op één plek, soms door je hele lijf.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Tintelingen of lichte trillingen</strong><p>Meestal in handen, voeten of rond het hoofd.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Een diepe zucht of gaap</strong><p>Je zenuwstelsel schakelt om. Dat mag hoorbaar.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Emotie die opkomt</strong><p>Tranen zonder duidelijke aanleiding. Volkomen normaal en helemaal oké.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Wegzakken in slaap</strong><p>Gebeurt heel vaak. Je hoeft niet wakker te blijven.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Bijna niets</strong><p>Ook dat komt voor. Onbewust gebeurt er van alles en soms merk je dit pas dagen erna.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="photo photo--soft photo--vrij">
+        <img src="/img/handen-stenen.webp" alt="Nikola houdt vier edelstenen in haar geopende handen">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split">
+      <div class="photo photo--arch">
+        <img src="/img/nikola-chakra.webp" alt="Nikola op het strand met haar handen boven haar hoofd samengevouwen">
+      </div>
+      <div>
+        <span class="eyebrow">Voor wie</span>
+        <h2>Is dit passend voor jou?</h2>
+        <div class="stack mt-2">
+          <p>Voor wie langdurig aan staat en niet meer weet hoe die uit gaat. Voor wie veel emoties ervaart en geen uitlaatklep of manier van verwerken heeft. Voor wie leeg is na een zware periode. Voor wie nieuwsgierig is naar zichzelf. En voor wie simpelweg een uur voor zichzelf wil.</p>
+          <p>Twijfel je of het bij jou past? Boek het eerste consult. Als ik denk dat je bij iemand anders beter zit, zeg ik dat.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="/contact/">Boek je eerste consult</a>
+          <a class="btn btn--ghost" href="/diensten/">Bekijk alle behandelingen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{blok:oproep}}
+
+</main>
+
+<!--PAGINA /klankschalen/
+titel: Klankschaalmassage in Helmond | GlowYourEnergy
+omschrijving: Klankschaalmassage bij Nikola in Helmond. Klankschalen, Koshi, engelenkaarten en edelstenen. 60 minuten voor € 77. Bekijk wat een sessie inhoudt.
+kruimel: Klankschalen
+-->
+<main id="main">
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Klankschalen</nav>
+      <h1>Klankschalen</h1>
+      <p class="lead">Rust die je niet alleen hoort, maar voelt. Trillingen die door je lichaam heen gaan en je hoofd eindelijk laten zakken.</p>
+      <p class="vanaf">Klankschaalmassage € 77 <span>· 60 minuten · eerste consult € 45</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split split--wide-text">
+      <div class="stack">
+        <h2>Wat is een klankschaalmassage?</h2>
+        <p class="lead">Ik zet klankschalen op en rond je lichaam en sla ze aan. Je hoort de klank, maar wat vooral opvalt is de trilling: die loopt door je botten en je spieren heen, tot in je voeten.</p>
+        <p>Veel mensen vinden dit prettiger dan stilte. Als je hoofd juist harder gaat werken zodra het stil wordt, geeft de klank iets om je aan vast te houden. Je blijft aangekleed en ligt onder een deken op de behandeltafel.</p>
+        <p>Een sessie duurt 60 minuten en kost € 77. Weet je nog niet of dit bij je past, begin dan met het eerste consult.</p>
+        <div class="btn-row">
+          <a class="btn" href="/contact/">Boek je eerste consult</a>
+          <a class="btn btn--ghost" href="/diensten/">Bekijk alle behandelingen</a>
+        </div>
+      </div>
+      <div class="photo photo--soft">
+        <img src="/img/behandeling-klankschaal.webp" alt="Klankschalen op de rug van een vrouw die op de behandeltafel ligt">
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <div class="measure">
+        <span class="eyebrow">Waar ik mee werk</span>
+        <h2>Vier middelen, één doel</h2>
+        <p class="lead mt-2">Niet elke sessie is gelijk. Ik kies wat op dat moment bij je past, en leg altijd uit wat ik doe voordat ik het doe.</p>
+      </div>
+      <div class="values mt-3">
+        <div class="value" style="--accent:var(--c-keel)">
+          <h3>Klankschalen</h3>
+          <p>Op en rond het lichaam. De trilling draagt de spanning weg en brengt je zenuwstelsel tot rust.</p>
+        </div>
+        <div class="value" style="--accent:var(--c-hart)">
+          <h3>Koshi</h3>
+          <p>Fijne, heldere klankstaven. Ze werken lichter dan de schalen en openen de sessie of sluiten hem af.</p>
+        </div>
+        <div class="value" style="--accent:var(--c-derde)">
+          <h3>Engelenkaarten</h3>
+          <p>Intentiekaarten of een kaartlegging. Ze geven richting aan waar we die sessie aandacht aan geven.</p>
+        </div>
+        <div class="value" style="--accent:var(--c-wortel)">
+          <h3>Edelstenen</h3>
+          <p>Op of naast het lichaam, afgestemd op het gebied waar we mee werken.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <img src="/img/klankschalen-band.webp" alt="Een rij klankschalen van brons met een klopper erin">
+    <div class="wrap">
+      <blockquote class="pull">
+        Alles is frequentie
+      </blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split">
+      <div class="photo photo--tall">
+        <img src="/img/boeddha-goud.webp" alt="Gouden boeddhahoofd met houten maanstanden en een mandala in warm avondlicht">
+      </div>
+      <div>
+        <span class="eyebrow">Wat kun je gaan ervaren?</span>
+        <h2>Trilling die verder gaat dan geluid</h2>
+        <div class="stack mt-2">
+          <p>De een voelt de klank vooral in de buik, de ander in het hoofd of de voeten. Sommige mensen zakken weg in een diepe slaap, anderen worden juist even emotioneel. Alles mag.</p>
+          <p>Na afloop krijg je de tijd om rustig terug te komen. Water, even blijven zitten, en kort napraten over wat je opviel.</p>
+        </div>
+        <div class="note mt-3">
+          <h3>Even opletten</h3>
+          <p>Ben je zwanger, heb je een pacemaker of metaal in je lichaam, of ben je gevoelig voor epilepsie? Laat het me vooraf weten. Dan pas ik de behandeling aan of kiezen we samen een andere vorm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{blok:oproep}}
+</main>
+
+<!--PAGINA /diensten/
+titel: Reiki en klankschalen Helmond: tarieven | GlowYourEnergy
+omschrijving: Reiki € 70, klankschaalmassage € 77, innerlijk kind werk € 60 en een eerste consult met chakrascan voor € 45. Praktijk in Helmond. Bekijk alle tarieven.
+kruimel: Behandelingen
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Behandelingen</nav>
+      <h1>Behandelingen</h1>
+      <p class="vanaf">Vanaf € 45 <span>· in de praktijk in Helmond</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="visually-hidden">Behandelingen en tarieven</h2>
+      <div class="tiers tiers--four">
+        <div class="tier tier--feature">
+          <span class="tier__tag">Begin hier</span>
+          <div class="tier__thumb"><img src="/img/chakra-scan-breed.webp" alt="Silhouet van een mediterende vrouw met de zeven chakra's oplichtend in haar lichaam"></div>
+          <h3>Eerste consult met chakrascan</h3>
+          <div class="tier__price">€ 45</div>
+          <div class="tier__meta">60 minuten</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kennismaken en vertellen waar je mee komt</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chakrascan langs alle zeven gebieden</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uitleg van wat ik tegenkom</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Samen bepalen welke behandeling past</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--wide" href="/contact/">Eerste consult boeken</a></div>
+        </div>
+
+        <div class="tier">
+          <div class="tier__thumb"><img src="/img/behandeling-reiki.webp" alt="Vrouw ligt ontspannen op de behandeltafel terwijl handen boven haar hoofd zweven"></div>
+          <h3>Reiki behandeling</h3>
+          <div class="tier__price">€ 70</div>
+          <div class="tier__meta">60 minuten</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kort gesprek bij binnenkomst</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ongeveer 45 minuten handoplegging</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Alle zeven gebieden worden langsgelopen</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tijd om rustig terug te komen</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--ghost btn--wide" href="/contact/">Sessie aanvragen</a></div>
+        </div>
+
+        <div class="tier">
+          <div class="tier__thumb"><img src="/img/behandeling-klankschaal.webp" alt="Klankschalen op de rug van een vrouw die op de behandeltafel ligt"></div>
+          <h3>Klankschaalmassage</h3>
+          <div class="tier__price">€ 77</div>
+          <div class="tier__meta">60 minuten</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Klankschalen op en rond je lichaam</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trillingen die je door je hele lijf voelt</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Je blijft aangekleed</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tijd om na te komen en na te praten</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--ghost btn--wide" href="/contact/">Sessie aanvragen</a></div>
+        </div>
+
+        <div class="tier">
+          <div class="tier__thumb"><img src="/img/behandeling-innerlijk-kind.webp" alt="Klein meisje met een hartvormige ballon kijkt over een wolkenzee naar een vuurtoren"></div>
+          <h3>Innerlijk kind werk</h3>
+          <div class="tier__price">€ 60</div>
+          <div class="tier__meta">45 minuten</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trauma's herkennen en verwerken</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Contact maken met wie je vroeger was</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Volledig in jouw tempo</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Iets kleins om thuis mee verder te gaan</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--ghost btn--wide" href="/contact/">Sessie aanvragen</a></div>
+        </div>
+      </div>
+
+      <div class="note mt-4">
+        <h3>Uitloop van € 10 per kwartier</h3>
+        <p>Soms is er meer tijd nodig dan gepland. Loopt een sessie uit, dan reken ik € 10 per kwartier. Dat gebeurt alleen als jij daar zelf voor kiest; ik verleng nooit ongevraagd en zeg het altijd voordat de tijd om is.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <img src="/img/detail-raam.webp" alt="Het licht valt door het raam van de praktijk bij zonsondergang">
+    <div class="wrap">
+      <blockquote class="pull">
+        Een uur waarin niemand iets van je wil.
+      </blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap--narrow">
+      <div>
+        <span class="eyebrow">Praktisch</span>
+        <h2>Het regelwerk, kort en duidelijk</h2>
+      </div>
+      <dl class="rows mt-3">
+        <div><dt>Waar</dt><dd>Hellingshoeve 4, 5708 TV Helmond. Je krijgt de routebeschrijving bij het bevestigen van je afspraak.</dd></div>
+        <div><dt>Parkeren</dt><dd>Je kunt voor de deur parkeren.</dd></div>
+        <div><dt>Wanneer</dt><dd>Maandag tot en met vrijdag van 09:00 tot 20:00, zaterdag van 10:00 tot 15:00.</dd></div>
+        <div><dt>Betalen</dt><dd>Na afloop per pin of tikkie. Je ontvangt altijd een factuur.</dd></div>
+        <div><dt>Uitloop</dt><dd>€ 10 per kwartier, alleen op jouw verzoek en altijd vooraf besproken.</dd></div>
+        <div><dt>Verzetten of annuleren</dt><dd>Kosteloos tot 24 uur van tevoren. Daarna breng ik de helft van het tarief in rekening.</dd></div>
+        <div><dt>Vergoeding</dt><dd>Op dit moment niet. Je betaalt de behandeling zelf.</dd></div>
+        <div><dt>Wat trek je aan</dt><dd>Wat je prettig vindt. Je blijft aangekleed; alleen schoenen en knellende sieraden gaan uit.</dd></div>
+        <div><dt>Na afloop</dt><dd>Plan liever geen zware afspraak direct erna. Drink wat extra water en ga die avond op tijd naar bed.</dd></div>
+      </dl>
+
+      <p class="disclaimer mt-3">Reiki, klankschaalmassage en innerlijk kind werk zijn aanvullend en vervangen geen medische of psychologische zorg. Een chakrascan is geen medisch onderzoek en geen diagnose. Ben je onder behandeling of gebruik je medicatie, overleg wijzigingen dan altijd met je arts of behandelaar.</p>
+    </div>
+  </section>
+
+  {{blok:oproep}}
+
+</main>
+
+<!--PAGINA /vragen/
+titel: Veelgestelde vragen over Reiki in Helmond | GlowYourEnergy
+omschrijving: Moet ik me uitkleden? Wat als ik niets voel? Wordt het vergoed? Negentien eerlijke antwoorden over Reiki in Helmond. Vind hier jouw antwoord.
+kruimel: Vragen
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Vragen</nav>
+      <h1>Veelgestelde vragen</h1>
+      <p class="lead">Staat je vraag er niet bij? Stel hem gerust. Ik antwoord meestal binnen één werkdag.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap--narrow">
+      <div class="faq">
+        <details><summary>Moet ik me uitkleden tijdens de sessies?</summary><div class="answer"><p>Nee. Je houdt gewoon je kleren aan. Alleen je schoenen en eventueel een riem of sieraden die knellen gaan uit. Je ligt onder een deken op een zachte behandeltafel.</p></div></details>
+        <details><summary>Word ik aangeraakt?</summary><div class="answer"><p>Alleen als jij dat prettig vindt. Ik werk met de handen op of vlak boven het lichaam, op neutrale plekken zoals hoofd, schouders, buik, knieën en voeten. Wil je liever helemaal geen aanraking, dan werk ik boven het lichaam. Dat zeg je gewoon vooraf.</p></div></details>
+        <details><summary>Wat als ik niets voel?</summary><div class="answer"><p>Dat komt regelmatig voor en zegt niets over of het werkt. Sommige mensen voelen warmte of tintelingen, andere merken vooral achteraf iets: beter slapen, een rustiger hoofd, minder kort lontje.</p></div></details>
+        <details><summary>Moet ik vertellen wat er in mijn leven speelt?</summary><div class="answer"><p>Alleen als je dat wilt. Reiki werkt zonder dat je je verhaal hoeft te doen. Sommige mensen praten veel, andere zeggen bijna niets.</p></div></details>
+        <details><summary>Ik ben sceptisch. Heeft het dan wel zin?</summary><div class="answer"><p>Ja. Je hoeft nergens in te geloven om er baat bij te hebben. In de kern krijg je een uur volledige rust met aandachtige aanraking, zonder dat er iets van je gevraagd wordt. Dat doet iets met je zenuwstelsel, ongeacht wat je erover denkt.</p></div></details>
+        <details><summary>Kan Reiki mijn klachten genezen?</summary><div class="answer"><p>Dat beloof ik je niet. Reiki is een aanvullende vorm van begeleiding, geen medische behandeling. Ik stel geen diagnoses en behandel geen ziektes. Wat mensen wel vaak merken is meer rust, betere slaap en meer ruimte in hun hoofd.</p></div></details>
+        <details><summary>Kan ik stoppen met mijn medicatie of therapie?</summary><div class="answer"><p>Nee, en dat zou ik je ook nooit adviseren. Reiki staat naast reguliere zorg, nooit in plaats daarvan. Overleg wijzigingen altijd met je arts of behandelaar.</p></div></details>
+        <details><summary>Hoeveel sessies heb ik nodig?</summary><div class="answer"><p>Eén sessie kan al veel doen. Zit je ergens langer in vast, dan werken een paar sessies met twee à drie weken ertussen meestal beter. Ik dring nooit aan op een vervolg; dat bepaal je zelf.</p></div></details>
+        <details><summary>Hoe voel ik me na afloop?</summary><div class="answer"><p>Meestal ontspannen en een beetje soezerig. Sommige mensen zijn juist even emotioneel of moe. Dat trekt binnen een dag weg. Drink wat extra water en plan liever geen zware afspraak direct erna.</p></div></details>
+        <details><summary>Kan ik komen als ik zwanger ben?</summary><div class="answer"><p>Ja, dat kan. Laat het me vooraf weten, dan pas ik de houding en de posities aan zodat je comfortabel ligt.</p></div></details>
+        <details><summary>Wat kost het en hoe betaal ik?</summary><div class="answer"><p>Het eerste consult met chakrascan kost € 45 en duurt 60 minuten. Een Reiki behandeling van 60 minuten kost € 70, een klankschaalmassage van 60 minuten € 77 en innerlijk kind werk van 45 minuten € 60. Loopt een sessie op jouw verzoek uit, dan reken ik € 10 per kwartier. Je betaalt na afloop per pin of tikkie en ontvangt altijd een factuur.</p></div></details>
+        <details><summary>Wat is een klankschaalmassage?</summary><div class="answer"><p>Ik zet klankschalen op en rond je lichaam en sla ze aan. Je hoort de klank, maar wat vooral opvalt is de trilling: die loopt door je botten en spieren heen. Veel mensen vinden dit prettiger dan stilte, omdat de klank iets geeft om je aan vast te houden. Je blijft aangekleed.</p></div></details>
+        <details><summary>Voor wie is een klankschaalmassage niet geschikt?</summary><div class="answer"><p>Ben je zwanger, heb je een pacemaker of metaal in je lichaam, of ben je gevoelig voor epilepsie? Laat het me vooraf weten. Dan pas ik de behandeling aan of kiezen we samen een andere vorm.</p></div></details>
+        <details><summary>Wat gebeurt er bij innerlijk kind werk?</summary><div class="answer"><p>We maken zachtjes contact met het jongere deel van jezelf, pratend en met eenvoudige oefeningen. Het duurt 45 minuten en gaat volledig in jouw tempo; we gaan nooit verder dan waar jij ja tegen zegt. Dit is begeleiding, geen psychotherapie. Bij zware trauma's verwijs ik je liever door dan dat ik iets losmaak wat ik niet kan opvangen.</p></div></details>
+        <details><summary>Wat is een chakrascan en is dat een diagnose?</summary><div class="answer"><p>Tijdens het eerste consult loop ik met mijn handen langs de zeven gebieden in je lichaam en voel ik waar het stroomt en waar het stilstaat. Daarna vertel ik in gewone taal wat ik tegenkwam. Het is geen medisch onderzoek en geen diagnose: het geeft ons een startpunt en helpt kiezen welke behandeling bij je past.</p></div></details>
+        <details><summary>Welke behandeling moet ik kiezen?</summary><div class="answer"><p>Weet je het niet, begin dan met het eerste consult van € 45. Daarin doe ik een chakrascan en bepalen we samen wat zinvol is. Je hoeft dus niet vooraf te kiezen.</p></div></details>
+        <details><summary>Wordt het vergoed door mijn zorgverzekeraar?</summary><div class="answer"><p>Op dit moment niet. Ga er dus van uit dat je de behandeling zelf betaalt.</p></div></details>
+        <details><summary>Wat als ik niet kan komen?</summary><div class="answer"><p>Laat het minimaal 24 uur van tevoren weten, dan verzetten we de afspraak kosteloos. Bij later afzeggen breng ik de helft van het tarief in rekening.</p></div></details>
+        <details><summary>Is wat ik vertel vertrouwelijk?</summary><div class="answer"><p>Ja. Alles wat je deelt blijft tussen ons. Ik bespreek je situatie met niemand en deel je gegevens niet met derden. Lees ook de privacyverklaring.</p></div></details>
+      </div>
+      <p class="disclaimer mt-4">Reiki is een aanvullende vorm van begeleiding en vervangt geen medische of psychologische zorg. Bij klachten blijf je altijd in contact met je huisarts of behandelaar.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap grid split">
+      <div class="photo photo--tall">
+        <img src="/img/schaduw-dans.webp" alt="Schaduw van Nikola die danst op een warm verlichte muur">
+      </div>
+      <div>
+        <blockquote class="pull">
+          Vraag gerust door. Er bestaat hier geen domme vraag.
+        </blockquote>
+        <p class="mt-3">Staat je vraag er niet bij, of wil je liever eerst even iemand spreken? Stuur een appje of boek het eerste consult. Je zit nergens aan vast.</p>
+        <div class="btn-row">
+          <a class="btn" href="/contact/">Boek een eerste consult</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{blok:oproep}}
+
+</main>
+
+<!--PAGINA /contact/
+titel: Contact en afspraak maken in Helmond | GlowYourEnergy
+omschrijving: Boek je eerste consult met chakrascan in Helmond, 60 minuten voor € 45. Bel, app of stuur een bericht. Meestal binnen één werkdag antwoord.
+kruimel: Contact
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Contact</nav>
+      <h1>Laten we kennismaken</h1>
+      <p class="lead">Vertel kort wat er speelt. Weet je nog niet welke behandeling past, dan zoeken we dat samen uit in het eerste consult.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid split split--wide-text">
+      <div>
+        <h2>Stuur een bericht</h2>
+        <p class="lead mt-2">Vul in wat je kwijt wilt. Hoe meer je vertelt, hoe gerichter ik kan antwoorden. Eén zin is ook prima.</p>
+
+        <form class="form mt-3" data-validate {{formulier}} novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="naam">Je naam</label>
+              <input id="naam" name="naam" type="text" autocomplete="name" required>
+              <p class="err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="telefoon">Telefoonnummer <span class="help">(optioneel)</span></label>
+              <input id="telefoon" name="telefoon" type="tel" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Mailadres</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="sessie">Waar gaat het over?</label>
+            <select id="sessie" name="sessie">
+              <option>Eerste consult met chakrascan (€ 45, 60 minuten)</option>
+              <option>Reiki behandeling (€ 70, 60 minuten)</option>
+              <option>Klankschaalmassage (€ 77, 60 minuten)</option>
+              <option>Innerlijk kind werk (€ 60, 45 minuten)</option>
+              <option>Ik weet nog niet wat past</option>
+              <option>Ik heb eerst een vraag</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bericht">Wat wil je kwijt?</label>
+            <textarea id="bericht" name="bericht" required placeholder="Waar loop je tegenaan, en wat hoop je dat een sessie je brengt?"></textarea>
+            <p class="err" role="alert"></p>
+          </div>
+
+          <div class="check">
+            <input id="privacy" name="privacy" type="checkbox" required>
+            <div>
+              <label for="privacy">Ik ga akkoord met de <a class="tlink" href="/privacy/">privacyverklaring</a>.</label>
+              <p class="err" role="alert"></p>
+            </div>
+          </div>
+
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+
+          <div class="form-status" role="status" hidden></div>
+          <p class="form-app" hidden><a class="btn btn--ghost" href="{{whatsapp}}" rel="noopener">Verstuur via WhatsApp</a></p>
+          <div><button class="btn" type="submit">Verstuur je bericht</button></div>
+          <p class="tier__meta">Je bericht opent in je mailprogramma, daar druk je op verzenden. Meestal binnen één werkdag antwoord.</p>
+        </form>
+      </div>
+
+      <div>
+        <div class="contact-card">
+          <h3>Direct contact</h3>
+          <p class="tier__meta" style="margin-top:.75rem">Liever even bellen of appen? Dat mag altijd.</p>
+          <dl>
+            <div><dt>Mail</dt><dd><a href="mailto:{{mail}}?subject=Vraag%20via%20de%20website">{{mail}}</a></dd></div>
+            <div><dt>Telefoon</dt><dd><a href="tel:{{tel_link}}">{{tel}}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="{{whatsapp}}" rel="noopener">Stuur een bericht</a></dd></div>
+            <div><dt>Praktijk</dt><dd>Hellingshoeve 4<br>5708 TV Helmond</dd></div>
+            <div><dt>Openingstijden</dt><dd>Ma t/m vr 09:00 tot 20:00<br>Za 10:00 tot 15:00</dd></div>
+          </dl>
+        </div>
+
+        <div class="photo photo--soft mt-2">
+          <img src="/img/detail-raam.webp" alt="Het raam van de praktijk bij zonsondergang">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap wrap--narrow">
+      <div>
+        <span class="eyebrow">Voordat je schrijft</span>
+        <h2>Drie dingen die je misschien wilt weten</h2>
+      </div>
+      <div class="faq mt-3">
+        <details><summary>Hoe snel krijg ik antwoord?</summary><div class="answer"><p>Meestal binnen één werkdag. Hoor je na twee dagen niets, stuur dan gerust een appje, want dan is er iets misgegaan met de mail.</p></div></details>
+        <details><summary>Zit ik ergens aan vast als ik contact opneem?</summary><div class="answer"><p>Nee. Vragen stellen kost niets, en na het eerste consult beslis je zelf of je verdergaat. Ik dring nooit aan op een vervolg.</p></div></details>
+        <details><summary>Wat gebeurt er met mijn gegevens?</summary><div class="answer"><p>Die gebruik ik alleen om je te antwoorden en je afspraak te regelen. Ik deel niets met derden. Meer daarover staat in de <a class="tlink" href="/privacy/">privacyverklaring</a>.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--PAGINA /privacy/
+titel: Privacyverklaring | GlowYourEnergy Helmond
+omschrijving: Hoe GlowYourEnergy in Helmond omgaat met je persoonsgegevens: wat ik verwerk, waarom, en hoe lang. Lees hier welke rechten je hebt.
+kruimel: Privacyverklaring
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Privacyverklaring</nav>
+      <h1>Privacyverklaring</h1>
+      <p class="lead">Wat ik met je gegevens doe, waarom, en hoe lang ik ze bewaar.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap--narrow doc">
+      <h2>Wie ik ben</h2>
+      <p>GlowYourEnergy is de praktijk van Nikola, gevestigd aan Hellingshoeve 4 in Helmond (5708 TV), ingeschreven bij de Kamer van Koophandel onder nummer 89362624. Je bereikt mij via {{mail}}.</p>
+
+      <h2>Welke gegevens ik verwerk</h2>
+      <ul>
+        <li>Naam, mailadres en telefoonnummer, als je die zelf invult.</li>
+        <li>Wat je in het contactformulier schrijft over je situatie.</li>
+        <li>Aantekeningen die ik maak rond een sessie, als je klant wordt.</li>
+        <li>Factuurgegevens die ik wettelijk moet bewaren.</li>
+      </ul>
+
+      <h2>Waarom ik ze verwerk</h2>
+      <p>Om je vraag te beantwoorden, een afspraak te maken en uit te voeren, een factuur te sturen en te voldoen aan de administratieplicht.</p>
+
+      <h2>Hoe lang ik ze bewaar</h2>
+      <p>Berichten zonder vervolg verwijder ik binnen zes maanden. Facturen bewaar ik zeven jaar, omdat de Belastingdienst dat vereist. Aantekeningen rond sessies bewaar ik twee jaar na je laatste afspraak en daarna verwijder ik ze.</p>
+
+      <h2>Met wie ik ze deel</h2>
+      <p>Met niemand, tenzij het wettelijk verplicht is. Voor de techniek achter deze website maak ik gebruik van Vercel, dat de website host en daarbij technische gegevens zoals je IP-adres verwerkt. Het contactformulier zet je bericht klaar in je eigen mailprogramma of in WhatsApp. Je verstuurt het daar zelf; de website slaat niets op.</p>
+
+      <h2>Cookies</h2>
+      <p>Deze website plaatst geen cookies en verzamelt geen bezoekersstatistieken. Er staan geen trackers van derden op. Ook de lettertypen staan op de website zelf.</p>
+
+      <h2>Je rechten</h2>
+      <p>Je mag altijd vragen welke gegevens ik van je heb, ze laten aanpassen of laten verwijderen. Stuur daarvoor een bericht naar {{mail}}. Kom je er met mij niet uit, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+
+      <p class="mt-3"><a class="tlink" href="/">Terug naar de homepage</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!--PAGINA /algemene-voorwaarden/
+titel: Algemene voorwaarden | GlowYourEnergy Helmond
+omschrijving: De afspraken bij GlowYourEnergy in Helmond over boeken, verzetten, betalen, vertrouwelijkheid en klachten. Lees ze rustig door voor je boekt.
+kruimel: Algemene voorwaarden
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> <span aria-hidden="true">/</span> Algemene voorwaarden</nav>
+      <h1>Algemene voorwaarden</h1>
+      <p class="lead">Kort en in gewone taal: wat je van mij mag verwachten en wat ik van jou vraag.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap--narrow doc">
+      <h2>1. Waar deze voorwaarden over gaan</h2>
+      <p>Deze voorwaarden gelden voor alle sessies en afspraken tussen jou en Nikola, gevestigd te Helmond, KvK 89362624.</p>
+
+      <h2>2. Wat ik wel en niet doe</h2>
+      <p>Ik bied Reiki en holistische begeleiding. Dit is aanvullend en vervangt geen medische of psychologische zorg. Ik stel geen diagnoses, behandel geen ziektes en adviseer nooit om medicatie of een behandeling te stoppen. Ben je onder behandeling, blijf dan in contact met je arts of behandelaar.</p>
+
+      <h2>3. Afspraken maken en verzetten</h2>
+      <p>Een afspraak is definitief zodra ik hem per mail of bericht heb bevestigd. Verzetten of annuleren kan kosteloos tot 24 uur van tevoren. Daarna breng ik de helft van het tarief in rekening.</p>
+
+      <h2>4. Tarieven en betaling</h2>
+      <p>De tarieven staan op de pagina Sessies en tarieven. Je betaalt na afloop van de sessie. Je ontvangt altijd een factuur. Losse afspraken vervallen niet; een vooruitbetaalde sessie blijft zes maanden geldig.</p>
+
+      <h2>5. Jouw verantwoordelijkheid</h2>
+      <p>Je bent zelf verantwoordelijk voor de keuzes die je maakt naar aanleiding van een sessie. Meld vooraf als er iets speelt wat van belang kan zijn, zoals zwangerschap, een operatie of behandeling die loopt.</p>
+
+      <h2>6. Vertrouwelijkheid</h2>
+      <p>Alles wat je tijdens een sessie deelt is vertrouwelijk. Hoe ik met je gegevens omga, staat in de <a class="tlink" href="/privacy/">privacyverklaring</a>.</p>
+
+      <h2>7. Aansprakelijkheid</h2>
+      <p>Ik voer mijn werk naar beste kunnen uit. Je blijft zelf verantwoordelijk voor de keuzes die je maakt en voor het doorgeven van informatie die van belang is, zoals zwangerschap, medicatie of een lopende behandeling. Aansprakelijkheid is beperkt tot het bedrag van de betreffende sessie, behalve bij opzet of grove nalatigheid.</p>
+
+      <h2>8. Klachten</h2>
+      <p>Ben je ergens niet tevreden over, laat het me weten via {{mail}}. We zoeken dan samen naar een oplossing. Komen we er samen niet uit, dan kun je je wenden tot de klachtenregeling van mijn beroepsvereniging.</p>
+
+      <p class="mt-3"><a class="tlink" href="/">Terug naar de homepage</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!--PAGINA /bedankt/
+titel: Bedankt voor je bericht | GlowYourEnergy
+omschrijving: Je bericht is verstuurd. Nikola leest het zo snel mogelijk en antwoordt meestal binnen één werkdag.
+kruimel: 
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <h1>Je bericht is onderweg</h1>
+      <p class="lead">Dank je wel. Ik lees het zo snel mogelijk en antwoord meestal binnen één werkdag.</p>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="/">Terug naar de homepage</a>
+        <a class="btn btn--ghost" href="/reiki/">Lees ondertussen over Reiki</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--PAGINA /404.html
+titel: Pagina niet gevonden | GlowYourEnergy
+omschrijving: Deze pagina bestaat niet meer. Bekijk de behandelingen, lees over Reiki of neem contact op met Nikola in Helmond.
+kruimel: 
+-->
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap">
+      <h1>Deze pagina bestaat niet</h1>
+      <p class="lead">Waarschijnlijk is er een link verouderd of is er een typefout in het adres geslopen. Vervelend, maar makkelijk op te lossen.</p>
+      <div class="btn-row">
+        <a class="btn" href="/">Terug naar de homepage</a>
+        <a class="btn btn--ghost" href="/contact/">Neem contact op</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap wrap--narrow">
+      <h2>Misschien zocht je dit</h2>
+      <div class="rows mt-3">
+        <div><span class="k"><a class="tlink" href="/reiki/">Wat is Reiki</a></span><span class="v">Uitleg in gewone taal, plus de zeven chakra's.</span></div>
+        <div><span class="k"><a class="tlink" href="/diensten/">Behandelingen</a></span><span class="v">De vier behandelingen, wat ze kosten en hoe ze verlopen.</span></div>
+        <div><span class="k"><a class="tlink" href="/over-nikola/">Over Nikola</a></span><span class="v">Wie je tegenover je krijgt.</span></div>
+        <div><span class="k"><a class="tlink" href="/vragen/">Veelgestelde vragen</a></span><span class="v">Negentien vragen, eerlijk beantwoord.</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/:pad*", "has": [{ "type": "host", "value": "glowyourenergy-live.vercel.app" }], "destination": "https://www.glowyourenergy.nl/:pad*", "permanent": true },
+    { "source": "/assets/img/:bestand", "destination": "/img/:bestand", "permanent": true },
+    { "source": "/:pagina(over-nikola|reiki|klankschalen|diensten|vragen|contact|privacy|algemene-voorwaarden).html", "destination": "/:pagina/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/(img|fonts|video)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "(?<h>.*)\\.vercel\\.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+    ] }
+  ]
+}
