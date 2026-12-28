@@ -111,6 +111,8 @@ def bouw():
         shutil.rmtree(SITE)
     SITE.mkdir()
     shutil.copytree(BRON / "img", SITE / "img"); shutil.copytree(BRON / "fonts", SITE / "fonts")
+    for f in BRON.glob("google*.html"):   # bewijs voor Google Search Console, laten staan
+        shutil.copy(f, SITE / f.name)
     zichtbaar, fouten = [], []
     for pad, titel, oms, kruimel, inhoud in paginas:
         for k, v in blokken.items():
